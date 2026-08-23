@@ -67,11 +67,13 @@ cualquiera de las dos cosas sin desplegar sería inventar.
 
 ### Qué hacer después del primer despliegue
 
-Abrir la aplicación, procesar un archivo y mirar el PDF:
+Abrir la aplicación, procesar cualquier archivo y desplegar **«Detalles
+técnicos»** bajo los botones de descarga. Ahí aparece la línea
+**Generador del PDF**, que no adivina nada: lee los metadatos del PDF recién
+producido y dice cuál de los dos generadores lo firmó.
 
-- **Si el PDF sale con la maqueta HTML** → `wkhtmltopdf` funciona, no hay nada
-  que hacer.
-- **Si sale con el diseño de respaldo** → `wkhtmltopdf` no está operativo en esa
+- **`wkhtmltopdf — maqueta HTML + CSS`** → funciona, no hay nada que hacer.
+- **`ReportLab — diseño de respaldo`** → `wkhtmltopdf` no está operativo en esa
   plataforma. Entonces hay tres salidas posibles, y **la elección es del
   propietario**, porque afecta al hosting y al coste:
   1. Aceptar el PDF de respaldo. Coste cero, funciona hoy, estética inferior.

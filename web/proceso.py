@@ -30,6 +30,25 @@ from .inferencia import Diagnostico, InferenciaError, detectar_separador, inferi
 from .puente import archivo_temporal, carpeta_temporal
 
 
+def motor_del_pdf(pdf: bytes) -> str:
+    """
+    Qué generador produjo realmente este PDF, leído de sus propios metadatos.
+
+    El motor intenta primero wkhtmltopdf y cae a ReportLab si no está o si
+    falla en ejecución. Preguntarle a shutil.which() solo diría si el binario
+    existe, no cuál se usó. Los bytes no mienten: cada generador firma el PDF.
+
+    Existe para responder, en el despliegue real, la única pregunta que no se
+    puede verificar desde el entorno local.
+    """
+    cabecera = pdf[:4000] + pdf[-4000:]
+    if b"wkhtmltopdf" in cabecera or b"Qt " in cabecera:
+        return "wkhtmltopdf"
+    if b"ReportLab" in cabecera:
+        return "reportlab"
+    return "desconocido"
+
+
 @dataclass
 class ResultadoWeb:
     """Todo lo que la interfaz necesita mostrar y entregar."""
@@ -40,6 +59,10 @@ class ResultadoWeb:
     nombre_base: str
     segundos: float
     avisos: list[str] = field(default_factory=list)
+
+    @property
+    def motor_pdf(self) -> str:
+        return motor_del_pdf(self.pdf)
 
     @property
     def filas_entrada(self) -> int:

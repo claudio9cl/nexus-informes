@@ -111,6 +111,19 @@ def descargas(res) -> None:
         "en hojas separadas."
     )
 
+    # Diagnóstico de despliegue: deja por escrito qué generador produjo el PDF.
+    # Es la única forma de saber, ya en producción, si wkhtmltopdf está
+    # operativo en la plataforma. Se lee de los metadatos del propio archivo.
+    with st.expander("Detalles técnicos", expanded=False):
+        motor = res.motor_pdf
+        etiqueta = {
+            "wkhtmltopdf": "wkhtmltopdf — maqueta HTML + CSS (diseño principal)",
+            "reportlab": "ReportLab — diseño de respaldo (wkhtmltopdf no disponible)",
+        }.get(motor, "no identificado")
+        st.write(f"**Generador del PDF:** {etiqueta}")
+        st.write(f"**Tiempo de proceso:** {res.segundos:.1f} s")
+        st.write(f"**Columnas analizadas:** {res.diagnostico.columnas_detectadas}")
+
 
 def main() -> None:
     cabecera()
