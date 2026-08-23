@@ -1,6 +1,7 @@
-# NEXUS — dependencias del motor de informes
-# Probado con Python 3.11 en Windows 10 (venv local).
-# Instalación:  venv\Scripts\python -m pip install -r requirements.txt
+# NEXUS - dependencias.
+# Solo ASCII a proposito: pip lee este archivo con la codificacion del
+# sistema, y un contenedor con locale ASCII falla al decodificar acentos.
+# Probado con Python 3.11.
 
 pandas==3.0.5
 openpyxl==3.1.5
@@ -8,10 +9,9 @@ PyYAML==6.0.3
 matplotlib==3.11.1
 reportlab==5.0.1
 
-# Solo para la aplicación web (app.py). La línea de comandos
-# (generar.py) NO necesita streamlit y sigue funcionando sin él.
+# Solo para la aplicacion web (app.py).
+# La linea de comandos (generar.py) NO necesita streamlit.
 streamlit==1.62.0
 
-# wkhtmltopdf NO es una dependencia de Python: es un programa aparte y es
-# OPCIONAL. Si está instalado y en el PATH, el PDF se genera desde HTML+CSS.
-# Si no está, el motor genera el mismo informe con ReportLab.
+# wkhtmltopdf NO es una dependencia de Python: va en packages.txt y es
+# OPCIONAL. Sin el, el motor genera el informe con ReportLab. Ver DESPLIEGUE.md
