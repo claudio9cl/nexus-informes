@@ -1,29 +1,26 @@
 # NEXUS web — despliegue en Streamlit Community Cloud
 
-Estado: **listo para desplegar**, con un punto abierto que debe decidir el
-propietario (ver más abajo).
+Estado: **desplegado** en https://nexus-informes.streamlit.app/
+Repositorio `claudio9cl/nexus-informes`, rama `mvp-web`, módulo `app.py`.
 
 ---
 
-## Cómo desplegar
+## Configuración del despliegue
 
-1. Subir la rama a GitHub (el repositorio ya es la fuente única de verdad).
-2. En https://share.streamlit.io elegir el repositorio `claudio9cl/nexus-informes`.
-3. Archivo principal: **`app.py`**.
-4. Desplegar.
+| Ajuste | Valor | Por qué |
+|---|---|---|
+| Rama | `mvp-web` | `master` queda en el baseline del motor |
+| Main file path | `app.py` | entrada de Streamlit |
+| Python | **3.11** | la plataforma ofrece 3.14 por defecto; todo está probado en 3.11 |
+| `requirements.txt` | 6 pines exactos | mismo entorno que valida el QA |
+| `.streamlit/config.toml` | `maxUploadSize = 5` | coherente con `web/limites.py` |
 
-Streamlit Community Cloud instala solo:
+**No hay `packages.txt`, y no debe volver a haberlo con `wkhtmltopdf` dentro.**
+El motivo está en la sección siguiente.
 
-| Archivo | Para qué |
-|---|---|
-| `requirements.txt` | dependencias de Python |
-| `packages.txt` | paquetes del sistema vía apt |
-
-> `packages.txt` contiene **solo** `wkhtmltopdf`, sin comentarios ni líneas en
-> blanco de más. Cada línea de ese archivo se entrega tal cual a `apt-get`, y
-> una línea de comentario puede hacer fallar la instalación entera. La
-> explicación de para qué sirve está aquí, no en el archivo.
-| `.streamlit/config.toml` | tope de subida coherente con los límites del código |
+`requirements.txt` se mantiene en **solo ASCII**: `pip` puede leerlo con la
+codificación del sistema, y un contenedor con locale ASCII fallaría al
+decodificar acentos.
 
 ## Ejecutar en local
 
@@ -33,65 +30,51 @@ venv\Scripts\streamlit run app.py
 
 ---
 
-## PUNTO ABIERTO — wkhtmltopdf
+## RESUELTO — `wkhtmltopdf` no existe en Streamlit Community Cloud
 
-**Esto necesita una decisión del propietario. No lo resuelvo por mi cuenta.**
+**Verificado en el despliegue real del 23-08-2026, no supuesto.** El log de
+construcción dice:
 
-### El hecho
+```
+Package wkhtmltopdf is not available, but is referred to by another package.
+E: Package 'wkhtmltopdf' has no installation candidate
+❗️ installer returned a non-zero exit code
+```
 
-El motor genera el PDF por dos caminos, y ya elige solo:
+La plataforma corre sobre **Debian trixie (Debian 13)**, de cuyos repositorios
+se retiró `wkhtmltopdf`. No es un problema de configuración ni de sintaxis del
+archivo: el paquete no se puede instalar ahí.
 
-- **Camino principal:** HTML + CSS convertido con `wkhtmltopdf`. Es la maqueta
-  cuidada, la que hace que el entregable parezca comprado.
-- **Camino de respaldo:** ReportLab, sin dependencias externas.
+Y el fallo **abortaba el despliegue entero**. `apt` se ejecuta antes que `pip`,
+así que su código de salida distinto de cero detenía la construcción antes de
+instalar una sola dependencia de Python: la aplicación nunca llegaba a arrancar.
+Un binario declarado OPCIONAL en el código resultaba obligatorio en el
+despliegue. Por eso `packages.txt` se eliminó.
 
-`engine/salida_pdf.py` comprueba `shutil.which("wkhtmltopdf")` y, si no está,
-usa el respaldo. **La aplicación no se cae en ningún caso.**
+### Consecuencia
 
-### Lo que está verificado
+El motor comprueba `shutil.which("wkhtmltopdf")` y, al no encontrarlo, genera el
+PDF con **ReportLab**. Es exactamente lo que venía ocurriendo en todas las
+pruebas desde el principio —el equipo de desarrollo tampoco lo tiene—, y los
+PDF resultantes son válidos, de 5 y 6 páginas, con gráficos y tablas.
 
-- Todos los PDF generados hasta hoy —en el CLI y en la web— salieron por el
-  **respaldo ReportLab**, porque `wkhtmltopdf` no está instalado en el equipo
-  de desarrollo. Son PDF válidos, de 5 y 6 páginas, con gráficos y tablas.
-- `packages.txt` pide `wkhtmltopdf`, que es la forma correcta de solicitarlo en
-  Streamlit Community Cloud.
+Para confirmarlo en cualquier momento sin adivinar: procesar un archivo en la
+aplicación y abrir **«Detalles técnicos»** bajo los botones de descarga. La
+línea **Generador del PDF** lee los metadatos del PDF recién producido y dice
+cuál de los dos lo firmó.
 
-### PENDIENTE DE VERIFICAR DURANTE EL DESPLIEGUE REAL
+### Si algún día se quiere el PDF con maqueta HTML
 
-**Si `wkhtmltopdf` funciona realmente en Streamlit Community Cloud.**
-Comprobarlo exige un despliegue real: no hay forma honesta de simularlo en
-local. El riesgo conocido es que la compilación de `wkhtmltopdf` que traen los
-repositorios de Debian puede necesitar un servidor gráfico y fallar en un
-contenedor sin pantalla. Puede funcionar o puede no funcionar; afirmar
-cualquiera de las dos cosas sin desplegar sería inventar.
+Tres salidas posibles. **La elección es del propietario**, porque afectan a
+trabajo, hosting y coste:
 
-### Qué hacer después del primer despliegue
+1. Quedarse con ReportLab. Coste cero. Es lo que hay hoy.
+2. Cambiar a un generador de PDF que no necesite navegador. Implica tocar
+   `engine/salida_pdf.py`, hoy congelado y validado con QA 18/18.
+3. Mover el hosting a una plataforma donde se controle la imagen del contenedor
+   y se pueda instalar el binario a mano. Implica coste mensual.
 
-Abrir la aplicación, procesar cualquier archivo y desplegar **«Detalles
-técnicos»** bajo los botones de descarga. Ahí aparece la línea
-**Generador del PDF**, que no adivina nada: lee los metadatos del PDF recién
-producido y dice cuál de los dos generadores lo firmó.
-
-- **`wkhtmltopdf — maqueta HTML + CSS`** → funciona, no hay nada que hacer.
-- **`ReportLab — diseño de respaldo`** → `wkhtmltopdf` no está operativo en esa
-  plataforma. Entonces hay tres salidas posibles, y **la elección es del
-  propietario**, porque afecta al hosting y al coste:
-  1. Aceptar el PDF de respaldo. Coste cero, funciona hoy, estética inferior.
-  2. Buscar una alternativa de generación de PDF que no necesite navegador.
-     Implica trabajo y tocar `engine/salida_pdf.py`, que hoy está congelado.
-  3. Mover el hosting a una plataforma donde se controle la imagen del
-     contenedor. Implica coste mensual.
-
-No implemento ninguna de las tres sin instrucción expresa.
-
----
-
-## Segundo punto a vigilar: versión de Python
-
-`requirements.txt` fija `pandas==3.0.5`, que es una versión reciente. Streamlit
-Community Cloud permite elegir la versión de Python en la configuración
-avanzada del despliegue. Si la instalación falla al construir pandas, hay que
-fijar allí **Python 3.11**, que es la versión con la que todo está probado.
+No se implementa ninguna sin instrucción expresa.
 
 ---
 
