@@ -18,6 +18,11 @@ Streamlit Community Cloud instala solo:
 |---|---|
 | `requirements.txt` | dependencias de Python |
 | `packages.txt` | paquetes del sistema vía apt |
+
+> `packages.txt` contiene **solo** `wkhtmltopdf`, sin comentarios ni líneas en
+> blanco de más. Cada línea de ese archivo se entrega tal cual a `apt-get`, y
+> una línea de comentario puede hacer fallar la instalación entera. La
+> explicación de para qué sirve está aquí, no en el archivo.
 | `.streamlit/config.toml` | tope de subida coherente con los límites del código |
 
 ## Ejecutar en local
@@ -51,7 +56,7 @@ usa el respaldo. **La aplicación no se cae en ningún caso.**
 - `packages.txt` pide `wkhtmltopdf`, que es la forma correcta de solicitarlo en
   Streamlit Community Cloud.
 
-### Lo que NO está verificado, y no puedo verificar desde aquí
+### PENDIENTE DE VERIFICAR DURANTE EL DESPLIEGUE REAL
 
 **Si `wkhtmltopdf` funciona realmente en Streamlit Community Cloud.**
 Comprobarlo exige un despliegue real: no hay forma honesta de simularlo en

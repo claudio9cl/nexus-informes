@@ -1,5 +1,1 @@
-# Paquetes del sistema para Streamlit Community Cloud (apt).
-# wkhtmltopdf produce el PDF con diseno HTML+CSS. Si no esta disponible,
-# el motor genera el mismo informe con ReportLab: la aplicacion NO se cae.
-# Ver DESPLIEGUE.md - esto necesita verificarse en un despliegue real.
 wkhtmltopdf
