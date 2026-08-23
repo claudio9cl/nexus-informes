@@ -104,7 +104,13 @@ def procesar(datos: bytes, nombre_archivo: str, hoja=0) -> ResultadoWeb:
             avisos.append(f"Separador detectado en el CSV: «{visible}».")
 
         cfg_lectura = _config_provisional(hoja, separador, "utf-8-sig")
-        bruto: pd.DataFrame = leer_con_el_motor(cfg_lectura, ruta)
+        # Los mensajes del motor citan el archivo que recibió, que aquí es un
+        # temporal con nombre generado. Se sustituye por el nombre real para
+        # que el visitante entienda de qué archivo le hablan.
+        try:
+            bruto: pd.DataFrame = leer_con_el_motor(cfg_lectura, ruta)
+        except PipelineError as e:
+            raise PipelineError(str(e).replace(ruta.name, nombre_archivo)) from e
 
         veredicto = limites.revisar_filas(len(bruto))
         if not veredicto.ok:
@@ -123,7 +129,10 @@ def procesar(datos: bytes, nombre_archivo: str, hoja=0) -> ResultadoWeb:
             )
 
         # --- EL MOTOR, sin modificar -------------------------------------
-        resultado = ejecutar(diagnostico.config, ruta)
+        try:
+            resultado = ejecutar(diagnostico.config, ruta)
+        except PipelineError as e:
+            raise PipelineError(str(e).replace(ruta.name, nombre_archivo)) from e
 
         sospechosas = _filas_sospechosas(resultado.datos)
         if sospechosas:

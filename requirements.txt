@@ -8,6 +8,10 @@ PyYAML==6.0.3
 matplotlib==3.11.1
 reportlab==5.0.1
 
+# Solo para la aplicación web (app.py). La línea de comandos
+# (generar.py) NO necesita streamlit y sigue funcionando sin él.
+streamlit==1.62.0
+
 # wkhtmltopdf NO es una dependencia de Python: es un programa aparte y es
 # OPCIONAL. Si está instalado y en el PATH, el PDF se genera desde HTML+CSS.
 # Si no está, el motor genera el mismo informe con ReportLab.

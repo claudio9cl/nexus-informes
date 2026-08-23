@@ -1,0 +1,7 @@
+[server]
+# Coherente con web/limites.MAX_MB: Streamlit rechaza antes de
+# que el archivo llegue a la aplicacion.
+maxUploadSize = 5
+
+[browser]
+gatherUsageStats = false
