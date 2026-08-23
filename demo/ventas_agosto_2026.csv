@@ -1,0 +1,191 @@
+﻿N Documento,fecha ,Cliente,vendedor,Categoria,REGION,Cantidad,Precio Unitario,Total Neto,Estado
+F-1004,24-8-2026,Taller Mecánico Ruiz,Carlos Díaz,Herramientas,Valparaíso, 4,$ 2.450,9800,PAGADO
+F-1054,20-8-2026,constructora andes ltda,Pedro Alarcón,materiales,metropolitana,30 ,8.900,267000,Pagado
+F-1164,06/08/26,Servicios Eléctricos Norte SpA,Marcela Soto,herramientas ,biobio,16,8.900,$ 142.400,pendiente
+F-1156,27-8-2026,Obras Civiles del Sur SA,Carlos Díaz,Servicios,O'Higgins, 23,$ 19990, 459770 ,Pendiente
+F-1002,24-8-2026,Comercial Pacífico Ltda.,Jorge Fuentes,materiales,biobio,13 ,$ 89900, 1168700 ,pendiente
+F-1070,30-8-2026,Servicios Eléctricos Norte SpA,  Ana Rojas,materiales,Biobío,5,245.000,$ 1.225.000,Pendiente
+F-1073,04/08/2026,Taller Mecánico Ruiz,  Ana Rojas,materiales,Metropolitana,10, 12500 ,125.000,Pendiente
+F-1039,2026-08-31,Taller Mecánico Ruiz,marcela soto ,Servicios,Valparaíso, 31, 8900 , 275900 ,Pendiente
+F-1089,1-8-2026,Obras Civiles del Sur SA,Carlos Díaz,Herramientas,O'Higgins,4,89.900,$ 359.600,Pagado
+F-1179,17/08/26,Obras Civiles del Sur SA,Jorge Fuentes,herramientas ,VALPARAISO, 35,8900,311500,pagado
+F-1124,2026-08-21,Constructora Andes Ltda.,ana rojas,iluminacion,O'Higgins,31, 2450 ,$ 75.950,PAGADO
+F-1081,2026-08-12,Servicios Eléctricos Norte SpA,Marcela Soto,servicios,Valparaíso, 23,$ 19990,459770,Pendiente
+F-1176,18/08/2026,Inmobiliaria Cordillera,Carlos Díaz,iluminacion,biobio,37 ,4.990,184630,Anulado
+F-1140,15-8-2026,Constructora Andes Ltda.,Jorge Fuentes,herramientas ,Antofagasta,20,$ 12.500,$ 250000,pagado
+F-1057,19/08/26,Comercial Pacífico Ltda.,marcela soto ,iluminacion,Biobío,8 , 12500 ,$ 100000,Anulado
+F-1120,13/08/26,Servicios Eléctricos Norte SpA,ana rojas,Herramientas,Biobío, 37, 89900 , 3326300 ,pendiente
+F-1087,30/08/26,constructora andes ltda,ana rojas,Iluminación,O'Higgins, 24,34.990,$ 839.760,Pagado
+F-1174,2026-08-21,Taller Mecánico Ruiz,marcela soto ,iluminacion,Valparaíso, 5,8900, 44500 ,pagado
+F-1132,2026-08-11,Obras Civiles del Sur SA,ana rojas,servicios,Biobío, 22, 2450 ,$ 53.900,PAGADO
+F-1161,2026-08-14,constructora andes ltda,Marcela Soto,Materiales  ,VALPARAISO,39 ,$ 4990,194610,pendiente
+F-1051,18/08/2026,Constructora Andes Ltda.,Marcela Soto,Iluminación,biobio,7, 34990 ,$ 244930,Pendiente
+F-1008,19/08/2026,Instalaciones García EIRL,Marcela Soto,Servicios,Metropolitana,29 , 4990 , 144710 ,PAGADO
+F-1019,13/08/26,Instalaciones García EIRL,Marcela Soto,Servicios,O'Higgins,29, 156000 , 4524000 ,Pendiente
+F-1035,24-8-2026,Instalaciones García EIRL,  Ana Rojas,Materiales  ,biobio,27,$ 34990,$ 944730,Anulado
+F-1005,2026-08-25,Taller Mecánico Ruiz,ana rojas,servicios,biobio,19,245000,4655000,Pendiente
+F-1114,2026-08-24,Instalaciones García EIRL,CARLOS DIAZ  ,Iluminación,Antofagasta,27 ,34990,$ 944.730,pagado
+F-1177,02/08/2026,Comercial Pacífico Ltda.,ana rojas,materiales,Metropolitana, 19, 7500 ,$ 142.500,PAGADO
+F-1006,22/08/2026,Instalaciones García EIRL,  Ana Rojas,Iluminación,Biobío,3,$ 19990,$ 59970,Pagado
+F-1099,7-8-2026,FERRETERIA EL ROBLE,marcela soto ,Materiales  ,metropolitana,21,12500, 262500 ,pagado
+F-1085,17/08/26,Taller Mecánico Ruiz,Carlos Díaz,Iluminación,Metropolitana,7,$ 19.990,$ 139930,pagado
+F-1050,14/08/26,Taller Mecánico Ruiz,Pedro Alarcón,servicios,O'Higgins,8,34.990,$ 279.920,pendiente
+F-1108,3-8-2026,Ferretería El Roble,Carlos Díaz,MATERIALES,Antofagasta, 23,$ 7.500,$ 172500,pendiente
+F-1130,10-8-2026,Servicios Eléctricos Norte SpA,Jorge Fuentes,MATERIALES,Biobío,21 ,$ 7500,157.500,Anulado
+F-1090,2026-08-28,Obras Civiles del Sur SA,Pedro Alarcón,Herramientas,Biobío,13 ,$ 19990,259.870,PAGADO
+F-1109,2026-08-20,Inmobiliaria Cordillera,Jorge Fuentes,materiales,O'Higgins,5,8.900,$ 44500,pagado
+F-1100,2026-08-11,Ferretería El Roble,marcela soto ,servicios,Antofagasta, 8,$ 19.990,159.920,Anulado
+F-1083,19-8-2026,FERRETERIA EL ROBLE,Carlos Díaz,MATERIALES,Biobío,16 ,12500,$ 200.000,Pendiente
+F-1135,02/08/2026,constructora andes ltda,CARLOS DIAZ  ,herramientas ,Antofagasta,33,$ 8.900,293700,Pendiente
+F-1031,09/08/2026,FERRETERIA EL ROBLE,  Ana Rojas,herramientas ,O'Higgins, 2,8.900, 17800 ,pendiente
+F-1169,08/08/2026,constructora andes ltda,Marcela Soto,herramientas ,Valparaíso,29,156.000,4.524.000,pagado
+F-1093,5-8-2026,Instalaciones García EIRL,CARLOS DIAZ  ,herramientas ,Valparaíso,36,4.990,179640,PAGADO
+F-1080,2026-08-11,Constructora Andes Ltda.,Pedro Alarcón,herramientas ,biobio,38 ,34990,$ 1329620,Anulado
+F-1067,03/08/26,Comercial Pacífico Ltda.,marcela soto ,MATERIALES,metropolitana, 3, 19990 ,59.970,Pagado
+F-1082,01/08/2026,Comercial Pacífico Ltda.,Carlos Díaz,Servicios,VALPARAISO, 33, 89900 ,2966700,pagado
+F-1064,19/08/26,constructora andes ltda,  Ana Rojas,MATERIALES,Metropolitana,31,2450,$ 75.950,Pagado
+F-1046,28-8-2026,Obras Civiles del Sur SA,Marcela Soto,materiales,Metropolitana, 12, 89900 , 1078800 ,PAGADO
+F-1152,11/08/2026,FERRETERIA EL ROBLE,Pedro Alarcón,Materiales  ,Valparaíso, 34,12.500,425.000,PAGADO
+F-1106,2026-08-15,Constructora Andes Ltda.,Pedro Alarcón,Materiales  ,Valparaíso, 30, 2450 ,73500,pagado
+F-1131,2026-08-09,Inmobiliaria Cordillera,ana rojas,servicios,Antofagasta,10,$ 34990,349.900,Pendiente
+F-1153,19/08/26,Instalaciones García EIRL,Jorge Fuentes,herramientas ,Biobío,39 ,$ 89900,3.506.100,Pagado
+F-1105,2026-08-19,constructora andes ltda,Carlos Díaz,Servicios,biobio,32,245000, 7840000 ,PAGADO
+F-1016,2026-08-05,FERRETERIA EL ROBLE,Carlos Díaz,materiales,biobio,2, 12500 , 25000 ,Pendiente
+F-1034,29-8-2026,Taller Mecánico Ruiz,Pedro Alarcón,Iluminación,Valparaíso,12,$ 4990,59880,pagado
+F-1072,27/08/26,Constructora Andes Ltda.,Jorge Fuentes,Iluminación,Metropolitana,36,$ 12500,450.000,pendiente
+F-1066,2026-08-24,Constructora Andes Ltda.,  Ana Rojas,MATERIALES,Biobío,8,89.900,719.200,Pendiente
+F-1007,31/08/2026,Inmobiliaria Cordillera,Carlos Díaz,servicios,O'Higgins, 34, 19990 ,$ 679660,pendiente
+F-1009,2026-08-06,Ferretería El Roble,Jorge Fuentes,MATERIALES,metropolitana,29 ,$ 245000, 7105000 ,Anulado
+F-1116,1-8-2026,Obras Civiles del Sur SA,marcela soto ,herramientas ,metropolitana,27,$ 2.450,66150,Pendiente
+F-1158,16/08/26,Obras Civiles del Sur SA,ana rojas,materiales,Valparaíso, 25,12500,312.500,Pagado
+F-1024,16/08/2026,Constructora Andes Ltda.,  Ana Rojas,servicios,VALPARAISO, 30,$ 34.990,1049700,pendiente
+F-1110,18/08/26,Obras Civiles del Sur SA,marcela soto ,Materiales  ,Valparaíso,36,$ 4990,$ 179640,pendiente
+F-1044,21/08/26,Comercial Pacífico Ltda.,Pedro Alarcón,Herramientas,VALPARAISO,31 ,12.500,387.500,PAGADO
+F-1129,18/08/2026,constructora andes ltda,Pedro Alarcón,MATERIALES,Biobío,13 ,19.990,$ 259870,Pagado
+F-1065,15/08/26,Inmobiliaria Cordillera,CARLOS DIAZ  ,Iluminación,Valparaíso,37, 4990 ,184630,PAGADO
+F-1063,25/08/26,FERRETERIA EL ROBLE,Marcela Soto,Materiales  ,Antofagasta,29 ,4.990,144710,pagado
+F-1074,12/08/26,Constructora Andes Ltda.,  Ana Rojas,materiales,Valparaíso,13 , 2450 ,$ 31.850,PAGADO
+F-1180,4-8-2026,FERRETERIA EL ROBLE,ana rojas,Herramientas,Biobío, 36,$ 2450,88200,PAGADO
+F-1040,21-8-2026,Instalaciones García EIRL,marcela soto ,Herramientas,biobio,17 ,$ 19.990,339.830,Anulado
+F-1078,30/08/26,FERRETERIA EL ROBLE,Carlos Díaz,Servicios,biobio,4,$ 8.900,35.600,pendiente
+F-1022,19/08/2026,Inmobiliaria Cordillera,  Ana Rojas,Materiales  ,Valparaíso, 7, 12500 ,87500,Pendiente
+F-1042,5-8-2026,Servicios Eléctricos Norte SpA,Marcela Soto,Iluminación,metropolitana, 33,$ 156.000, 5148000 ,PAGADO
+F-1092,22/08/2026,Taller Mecánico Ruiz,Carlos Díaz,Herramientas,metropolitana,10 ,89.900,899000,pendiente
+F-1112,04/08/26,Comercial Pacífico Ltda.,Jorge Fuentes,Iluminación,O'Higgins, 3,$ 89.900,$ 269.700,PAGADO
+F-1175,2-8-2026,FERRETERIA EL ROBLE,Carlos Díaz,materiales,VALPARAISO,21,89.900,$ 1887900,Anulado
+F-1111,05/08/26,Constructora Andes Ltda.,ana rojas,MATERIALES,Biobío, 28,$ 34990, 979720 ,Pagado
+F-1018,12/08/26,Instalaciones García EIRL,CARLOS DIAZ  ,Herramientas,O'Higgins, 32,$ 4.990, 159680 ,Pendiente
+F-1068,20/08/2026,Servicios Eléctricos Norte SpA,Marcela Soto,Herramientas,Antofagasta,18,34990, 629820 ,Pagado
+F-1069,2026-08-23,Servicios Eléctricos Norte SpA,  Ana Rojas,materiales,biobio,15 ,245.000,$ 3.675.000,pagado
+F-1136,02/08/2026,Comercial Pacífico Ltda.,  Ana Rojas,herramientas ,Valparaíso,30 ,8.900,$ 267.000,Pagado
+F-1058,2026-08-31,constructora andes ltda,marcela soto ,Servicios,VALPARAISO, 15, 19990 ,$ 299.850,PAGADO
+F-1163,03/08/26,Taller Mecánico Ruiz,  Ana Rojas,servicios,Valparaíso,1,$ 12500,12.500,pagado
+F-1123,21-8-2026,Servicios Eléctricos Norte SpA,Pedro Alarcón,herramientas ,biobio,19,$ 245.000, 4655000 ,Anulado
+F-1088,12/08/2026,FERRETERIA EL ROBLE,Carlos Díaz,Materiales  ,Valparaíso,35 , 12500 ,$ 437.500,Pendiente
+F-1160,30-8-2026,Inmobiliaria Cordillera,CARLOS DIAZ  ,Materiales  ,VALPARAISO, 22,$ 156.000,$ 3.432.000,Pagado
+F-1150,20/08/26,Obras Civiles del Sur SA,Marcela Soto,Servicios,biobio,10 ,8.900,89000,PAGADO
+F-1133,13/08/26,Servicios Eléctricos Norte SpA,CARLOS DIAZ  ,Herramientas,Valparaíso,34 ,$ 19.990, 679660 ,PAGADO
+F-1172,29/08/26,constructora andes ltda,Marcela Soto,iluminacion,O'Higgins, 8, 245000 ,$ 1960000,pendiente
+F-1001,2026-08-30,Taller Mecánico Ruiz,Jorge Fuentes,Iluminación,Antofagasta,32 ,$ 245000,7840000,Pendiente
+F-1180,4-8-2026,FERRETERIA EL ROBLE,ana rojas,Herramientas,Biobío, 36,$ 2450,88200,PAGADO
+F-1076,24/08/26,Servicios Eléctricos Norte SpA,Pedro Alarcón,Servicios,Valparaíso,21, 2450 ,$ 51450,Pagado
+F-1155,2026-08-02,FERRETERIA EL ROBLE,  Ana Rojas,Materiales  ,metropolitana,16,8900,142.400,pendiente
+F-1075,21-8-2026,Inmobiliaria Cordillera,  Ana Rojas,Materiales  ,Valparaíso, 37,4990,$ 184.630,pagado
+F-1137,15/08/2026,Comercial Pacífico Ltda.,Pedro Alarcón,materiales,Biobío,14, 2450 ,$ 34.300,Anulado
+F-1134,29/08/26,Servicios Eléctricos Norte SpA,Pedro Alarcón,Servicios,Antofagasta, 25,2.450,$ 61.250,Pendiente
+F-1107,2026-08-12,Instalaciones García EIRL,ana rojas,Materiales  ,metropolitana,30 ,$ 156.000, 4680000 ,Pagado
+F-1029,13-8-2026,Constructora Andes Ltda.,ana rojas,Herramientas,Biobío,23,156000,$ 3588000,pagado
+F-1125,11/08/26,Constructora Andes Ltda.,marcela soto ,Iluminación,biobio,2,19.990,39980,Anulado
+F-1017,04/08/2026,Servicios Eléctricos Norte SpA,ana rojas,Servicios,Valparaíso,15,$ 12.500, 187500 ,Pagado
+F-1113,17/08/26,Inmobiliaria Cordillera,Pedro Alarcón,Materiales  ,biobio, 40,$ 34990,1.399.600,PAGADO
+F-1043,14/08/2026,Ferretería El Roble,ana rojas,Materiales  ,Metropolitana,11 ,12500,$ 137.500,Pagado
+F-1157,11-8-2026,Inmobiliaria Cordillera,ana rojas,Materiales  ,Biobío,40 ,$ 12500, 500000 ,PAGADO
+F-1079,21/08/2026,Servicios Eléctricos Norte SpA,Jorge Fuentes,Iluminación,biobio,33 ,7.500, 247500 ,PAGADO
+F-1014,2026-08-22,FERRETERIA EL ROBLE,ana rojas,Materiales  ,O'Higgins,19,12.500,237.500,pagado
+F-1139,2026-08-07,constructora andes ltda,CARLOS DIAZ  ,servicios,Biobío, 32,34990,$ 1119680,Pendiente
+F-1167,02/08/2026,Obras Civiles del Sur SA,Pedro Alarcón,materiales,biobio,16 ,$ 89.900,1.438.400,Anulado
+F-1026,25/08/2026,Instalaciones García EIRL,Carlos Díaz,herramientas ,VALPARAISO, 26, 2450 ,63700,pendiente
+F-1096,20/08/26,Servicios Eléctricos Norte SpA,Carlos Díaz,materiales,Biobío, 2,$ 8.900,17800,PAGADO
+F-1094,01/08/26,Obras Civiles del Sur SA,  Ana Rojas,Herramientas,VALPARAISO,14 , 245000 ,3.430.000,PAGADO
+F-1146,25/08/2026,FERRETERIA EL ROBLE,CARLOS DIAZ  ,MATERIALES,Antofagasta,4,7.500,30.000,Pendiente
+F-1097,20/08/2026,constructora andes ltda,Carlos Díaz,Iluminación,Valparaíso, 18, 4990 ,$ 89820,pagado
+F-1117,23/08/26,Servicios Eléctricos Norte SpA,marcela soto ,herramientas ,biobio,21 , 12500 ,$ 262.500,pagado
+F-1143,4-8-2026,Instalaciones García EIRL,Marcela Soto,iluminacion,Antofagasta,26 , 7500 ,$ 195000,Pagado
+F-1171,09/08/26,Obras Civiles del Sur SA,Carlos Díaz,materiales,Metropolitana, 18,$ 4990,$ 89.820,Anulado
+F-1128,16/08/26,Ferretería El Roble,marcela soto ,Herramientas,Metropolitana,16 ,245.000,3920000,pagado
+F-1154,25-8-2026,Instalaciones García EIRL,  Ana Rojas,servicios,metropolitana,4,$ 4990,$ 19960,pendiente
+F-1098,17-8-2026,Servicios Eléctricos Norte SpA,Jorge Fuentes,herramientas ,Biobío,35 , 19990 ,699650,pagado
+F-1095,2026-08-30,Obras Civiles del Sur SA,Pedro Alarcón,iluminacion,Biobío,5,245.000,$ 1225000,Anulado
+F-1119,09/08/26,Inmobiliaria Cordillera,Jorge Fuentes,Materiales  ,Metropolitana, 40, 8900 ,356000,PAGADO
+F-1045,23/08/2026,Comercial Pacífico Ltda.,CARLOS DIAZ  ,Iluminación,metropolitana,34,19990,679660,Anulado
+F-1012,25/08/2026,Instalaciones García EIRL,CARLOS DIAZ  ,Servicios,O'Higgins,23, 34990 ,804.770,Pendiente
+F-1033,21/08/26,Comercial Pacífico Ltda.,CARLOS DIAZ  ,Materiales  ,Biobío,33 ,7500, 247500 ,pendiente
+F-1138,27-8-2026,Ferretería El Roble,Jorge Fuentes,materiales,Antofagasta, 38,$ 8900,$ 338.200,PAGADO
+F-1127,01/08/26,Ferretería El Roble,Carlos Díaz,materiales,biobio,16 ,$ 7.500,$ 120000,Pendiente
+F-1173,03/08/26,Servicios Eléctricos Norte SpA,  Ana Rojas,herramientas ,Antofagasta, 3,8900, 26700 ,PAGADO
+F-1142,2026-08-21,FERRETERIA EL ROBLE,marcela soto ,iluminacion,VALPARAISO, 11, 245000 , 2695000 ,Anulado
+F-1013,04/08/2026,FERRETERIA EL ROBLE,ana rojas,herramientas ,metropolitana, 37,2.450,90.650,Pagado
+F-1105,2026-08-19,constructora andes ltda,Carlos Díaz,Servicios,biobio,32,245000, 7840000 ,PAGADO
+F-1059,16/08/26,Inmobiliaria Cordillera,  Ana Rojas,Herramientas,Metropolitana,5,$ 12.500,$ 62500,Anulado
+F-1121,16-8-2026,constructora andes ltda,marcela soto ,Herramientas,biobio,16,$ 245000, 3920000 ,Pagado
+F-1126,09/08/2026,constructora andes ltda,Pedro Alarcón,Materiales  ,Antofagasta,17,$ 156.000,$ 2.652.000,PAGADO
+F-1061,28/08/26,Inmobiliaria Cordillera,Jorge Fuentes,MATERIALES,Valparaíso,28 ,$ 89.900,2.517.200,Anulado
+F-1071,29/08/2026,Comercial Pacífico Ltda.,  Ana Rojas,iluminacion,biobio, 18,7500, 135000 ,Pagado
+F-1086,13/08/26,Instalaciones García EIRL,marcela soto ,servicios,metropolitana,23 ,$ 34990,$ 804.770,Pagado
+F-1162,26-8-2026,Comercial Pacífico Ltda.,ana rojas,Materiales  ,O'Higgins,5 ,$ 89900,$ 449.500,pagado
+F-1038,15/08/2026,Instalaciones García EIRL,ana rojas,Herramientas,Metropolitana,9 , 34990 ,314.910,PAGADO
+F-1032,2026-08-18,Comercial Pacífico Ltda.,Jorge Fuentes,Servicios,Biobío,4 ,8.900, 35600 ,pendiente
+F-1049,2026-08-30,constructora andes ltda,Jorge Fuentes,Servicios,VALPARAISO,39 ,8900,$ 347.100,pagado
+F-1041,2026-08-19,constructora andes ltda,  Ana Rojas,iluminacion,metropolitana,26 ,19.990,$ 519.740,PAGADO
+F-1010,2-8-2026,constructora andes ltda,Marcela Soto,Servicios,metropolitana,9 , 8900 ,80100,Pendiente
+F-1148,16-8-2026,Instalaciones García EIRL,Marcela Soto,materiales,metropolitana,28 ,19.990, 559720 ,Anulado
+F-1055,17/08/26,Inmobiliaria Cordillera,Pedro Alarcón,Iluminación,Antofagasta,18,$ 4990,89820,PAGADO
+F-1051,18/08/2026,Constructora Andes Ltda.,Marcela Soto,Iluminación,biobio,7, 34990 ,$ 244930,Pendiente
+F-1023,6-8-2026,Servicios Eléctricos Norte SpA,marcela soto ,Servicios,Valparaíso, 17, 4990 ,$ 84830,PAGADO
+F-1020,15/08/26,Ferretería El Roble,ana rojas,materiales,Antofagasta, 37,$ 8900,329300,pagado
+F-1091,2026-08-05,Constructora Andes Ltda.,marcela soto ,Iluminación,biobio, 13,2.450,31850,Pendiente
+F-1028,25/08/2026,Servicios Eléctricos Norte SpA,Pedro Alarcón,Materiales  ,Valparaíso,37,$ 12.500, 462500 ,pagado
+F-1104,2026-08-30,Comercial Pacífico Ltda.,Marcela Soto,Herramientas,Antofagasta,4,$ 12500,$ 50000,Anulado
+F-1166,2026-08-16,Instalaciones García EIRL,ana rojas,Servicios,VALPARAISO, 3,19990,$ 59970,Pagado
+F-1056,10-8-2026,Obras Civiles del Sur SA,Carlos Díaz,herramientas ,VALPARAISO,37,$ 245000,$ 9.065.000,Anulado
+F-1003,14-8-2026,Instalaciones García EIRL,Jorge Fuentes,herramientas ,Biobío,27,4990,134.730,pendiente
+F-1115,30/08/2026,Instalaciones García EIRL,ana rojas,materiales,VALPARAISO,20 ,156.000,$ 3.120.000,Pendiente
+F-1170,2026-08-13,Inmobiliaria Cordillera,  Ana Rojas,servicios,metropolitana,40 , 8900 ,356.000,Anulado
+F-1047,17-8-2026,Ferretería El Roble,Pedro Alarcón,iluminacion,Antofagasta, 2,7.500,$ 15.000,Pagado
+F-1077,26/08/26,Taller Mecánico Ruiz,  Ana Rojas,materiales,O'Higgins,32 ,12.500, 400000 ,Anulado
+F-1037,06/08/2026,FERRETERIA EL ROBLE,CARLOS DIAZ  ,Servicios,Metropolitana,34 ,156.000, 5304000 ,Pagado
+F-1159,20-8-2026,Ferretería El Roble,Carlos Díaz,Materiales  ,Antofagasta, 31,$ 8.900,$ 275.900,pagado
+F-1064,19/08/26,constructora andes ltda,  Ana Rojas,MATERIALES,Metropolitana,31,2450,$ 75.950,Pagado
+F-1149,16/08/2026,Inmobiliaria Cordillera,Marcela Soto,Materiales  ,Antofagasta,25 ,7.500, 187500 ,Anulado
+F-1036,08/08/26,FERRETERIA EL ROBLE,CARLOS DIAZ  ,Materiales  ,Biobío, 6,$ 19.990,119940,Pagado
+F-1015,7-8-2026,Comercial Pacífico Ltda.,Jorge Fuentes,Herramientas,Valparaíso,20,$ 245.000, 4900000 ,PAGADO
+F-1165,2026-08-30,Taller Mecánico Ruiz,CARLOS DIAZ  ,Servicios,biobio,25 ,$ 12500,$ 312.500,Pendiente
+F-1030,24-8-2026,constructora andes ltda,Jorge Fuentes,MATERIALES,VALPARAISO,33 ,7500,247500,Anulado
+F-1021,2026-08-25,Servicios Eléctricos Norte SpA,ana rojas,servicios,Metropolitana, 29,$ 8900,$ 258100,pagado
+F-1011,2026-08-15,Constructora Andes Ltda.,Jorge Fuentes,Herramientas,Antofagasta,28 , 8900 ,$ 249200,pendiente
+F-1178,23/08/26,constructora andes ltda,Marcela Soto,Herramientas,metropolitana,8,8900,71.200,PAGADO
+F-1145,2026-08-21,Inmobiliaria Cordillera,CARLOS DIAZ  ,Iluminación,O'Higgins,17,89.900,$ 1.528.300,pendiente
+F-1035,24-8-2026,Instalaciones García EIRL,  Ana Rojas,Materiales  ,biobio,27,$ 34990,$ 944730,Anulado
+F-1102,07/08/2026,Obras Civiles del Sur SA,Carlos Díaz,servicios,Biobío,8, 245000 ,$ 1.960.000,Anulado
+F-1168,29-8-2026,Ferretería El Roble,CARLOS DIAZ  ,servicios,Antofagasta,1,$ 8.900,8.900,PAGADO
+F-1141,13/08/26,Comercial Pacífico Ltda.,  Ana Rojas,materiales,metropolitana, 23, 12500 ,$ 287500,Pagado
+F-1084,11-8-2026,FERRETERIA EL ROBLE,marcela soto ,materiales,Valparaíso,11 ,2450,26.950,pagado
+,,,,,,,,,
+TOTAL,,,,,,,,999999,
+F-1118,25/08/2026,Instalaciones García EIRL,CARLOS DIAZ  ,servicios,O'Higgins,33 ,$ 12.500,$ 412.500,PAGADO
+F-1098,17-8-2026,Servicios Eléctricos Norte SpA,Jorge Fuentes,herramientas ,Biobío,35 , 19990 ,699650,pagado
+F-1151,11/08/2026,Constructora Andes Ltda.,CARLOS DIAZ  ,iluminacion,metropolitana, 9,156.000,$ 1.404.000,Anulado
+F-1122,18-8-2026,Obras Civiles del Sur SA,Carlos Díaz,iluminacion,Antofagasta,28, 8900 ,249200,Pendiente
+F-1144,2026-08-29,FERRETERIA EL ROBLE,CARLOS DIAZ  ,Iluminación,metropolitana,38 , 19990 ,$ 759.620,pendiente
+F-1060,15/08/26,Obras Civiles del Sur SA,Pedro Alarcón,Herramientas,metropolitana,14 ,$ 12.500, 175000 ,PAGADO
+F-1025,2026-08-01,Obras Civiles del Sur SA,Jorge Fuentes,materiales,Metropolitana,9 ,$ 8900, 80100 ,Pagado
+F-1101,2026-08-18,constructora andes ltda,Pedro Alarcón,Servicios,biobio,12 , 19990 ,$ 239.880,Pagado
+F-1092,22/08/2026,Taller Mecánico Ruiz,Carlos Díaz,Herramientas,metropolitana,10 ,89.900,899000,pendiente
+F-1048,29/08/2026,Inmobiliaria Cordillera,  Ana Rojas,Iluminación,biobio, 14,2.450,34.300,Pagado
+F-1052,22-8-2026,Taller Mecánico Ruiz,Carlos Díaz,Servicios,VALPARAISO, 32,$ 156.000, 4992000 ,PAGADO
+F-1141,13/08/26,Comercial Pacífico Ltda.,  Ana Rojas,materiales,metropolitana, 23, 12500 ,$ 287500,Pagado
+F-1053,19/08/2026,Inmobiliaria Cordillera,ana rojas,Iluminación,Metropolitana, 2, 2450 , 4900 ,pendiente
+F-1147,2026-08-19,Inmobiliaria Cordillera,  Ana Rojas,servicios,Metropolitana, 13, 12500 ,$ 162.500,Anulado
+F-1103,09/08/2026,Instalaciones García EIRL,ana rojas,Servicios,biobio, 14,4.990,69.860,pendiente
+F-1062,2026-08-15,Ferretería El Roble,ana rojas,herramientas ,Metropolitana, 9, 89900 ,$ 809100,Anulado
+F-1027,2026-08-16,Ferretería El Roble,ana rojas,Iluminación,Antofagasta,19,$ 89.900, 1708100 ,PAGADO

@@ -1,0 +1,108 @@
+# =====================================================================
+# SEGUNDA CONFIGURACIÓN — Control de Horas por Obra
+#
+# PRUEBA DE LA TESIS DEL PRODUCTO:
+# Datos completamente distintos, informe completamente distinto,
+# y el motor NO se tocó ni una línea. Solo este archivo.
+#
+# Esto es lo que se le muestra al cliente para explicar por qué
+# el segundo informe cuesta menos que el primero.
+# =====================================================================
+
+cliente: "Constructora Demo SpA"
+titulo: "Control de Horas por Obra"
+subtitulo: "Agosto 2026 · Constructora Demo SpA"
+
+entrada:
+  archivo: "demo/horas_obra_agosto_2026.csv"
+
+columnas:
+  - origen: "Fecha Registro"
+    destino: "Fecha"
+    tipo: fecha
+    formato: "DD-MM-YYYY"
+
+  - origen: "trabajador"
+    destino: "Trabajador"
+    tipo: texto
+    limpiar: [espacios, titulo, unificar_variantes]
+
+  - origen: "OBRA"
+    destino: "Obra"
+    tipo: texto
+    limpiar: [espacios, titulo, unificar_variantes]
+
+  - origen: "Partida"
+    destino: "Partida"
+    tipo: texto
+    limpiar: [espacios, titulo, unificar_variantes]
+
+  - origen: "Horas Normales"
+    destino: "Horas Normales"
+    tipo: numero
+    formato: "#,##0.0"
+
+  - origen: "Horas Extra"
+    destino: "Horas Extra"
+    tipo: numero
+    formato: "#,##0.0"
+
+  - origen: "Valor Hora"
+    destino: "Valor Hora"
+    tipo: numero
+    formato: "$#,##0"
+
+eliminar_filas_vacias: true
+eliminar_duplicados: false          # dos registros iguales el mismo día son legítimos
+
+columnas_obligatorias:
+  - "Fecha"
+  - "Trabajador"
+  - "Horas Normales"
+
+columnas_calculadas:
+  - nombre: "Horas Totales"
+    expresion: "`Horas Normales` + `Horas Extra`"
+    decimales: 1
+    formato: "#,##0.0"
+  - nombre: "Costo Mano de Obra"
+    expresion: "(`Horas Normales` + `Horas Extra` * 1.5) * `Valor Hora`"
+    formato: "$#,##0"
+
+kpis:
+  - {nombre: "Horas totales trabajadas", tipo: suma, columna: "Horas Totales", formato: "#,##0"}
+  - {nombre: "Horas extra", tipo: suma, columna: "Horas Extra", formato: "#,##0"}
+  - {nombre: "Costo total mano de obra", tipo: suma, columna: "Costo Mano de Obra", formato: "$#,##0"}
+  - {nombre: "Registros procesados", tipo: conteo, formato: "#,##0"}
+  - {nombre: "Trabajadores distintos", tipo: conteo_unico, columna: "Trabajador", formato: "#,##0"}
+  - {nombre: "Obras activas", tipo: conteo_unico, columna: "Obra", formato: "#,##0"}
+
+agrupaciones:
+  - nombre: "Costo por Obra"
+    por: "Obra"
+    orden_desc: "Costo total"
+    metricas:
+      - {columna: "Costo Mano de Obra", tipo: suma, nombre: "Costo total"}
+      - {columna: "Horas Totales", tipo: suma, nombre: "Horas"}
+
+  - nombre: "Horas por Trabajador"
+    por: "Trabajador"
+    orden_desc: "Horas totales"
+    metricas:
+      - {columna: "Horas Totales", tipo: suma, nombre: "Horas totales"}
+      - {columna: "Horas Extra", tipo: suma, nombre: "Horas extra"}
+
+  - nombre: "Costo por Partida"
+    por: "Partida"
+    orden_desc: "Costo total"
+    metricas:
+      - {columna: "Costo Mano de Obra", tipo: suma, nombre: "Costo total"}
+      - {columna: "Horas Totales", tipo: suma, nombre: "Horas"}
+
+orden:
+  columna: "Fecha"
+
+marca:
+  color_primario: "1F4E3D"
+  color_secundario: "2E8B57"
+  pie_pagina: "Informe generado automáticamente · Datos de demostración"

@@ -1,0 +1,185 @@
+# =====================================================================
+# CONFIGURACIÓN DE INFORME — PRUEBA REAL
+#
+# Cliente simulado que entrega un Excel desordenado.
+# Copia de configs/ventas_mensual.yml adaptada a los encabezados reales
+# del archivo del cliente. El motor NO se modifica.
+#
+# Único cambio estructural respecto de ventas_mensual.yml:
+#   - origen "N Documento"  ->  "Número de documento"
+#   - entrada: .xlsx, hoja "Ventas"
+# =====================================================================
+
+cliente: "Cliente de Prueba — Excel Real"
+titulo: "Informe Mensual de Ventas"
+subtitulo: "Prueba real sobre archivo del cliente · Agosto 2026"
+moneda: "CLP"
+
+entrada:
+  archivo: "C:/Users/Claup/Downloads/ventas_mensuales_datos_sucios.xlsx"
+  hoja: "Ventas"
+
+# ---------------------------------------------------------------------
+# COLUMNAS
+# Las columnas IVA y Total con IVA que trae el archivo se IGNORAN a
+# propósito: vienen sucias e inconsistentes. El motor las recalcula
+# más abajo en 'columnas_calculadas' a partir del Total Neto limpio.
+# ---------------------------------------------------------------------
+columnas:
+  - origen: "Número de documento"
+    destino: "Documento"
+    tipo: texto
+    limpiar: [espacios, mayusculas]
+
+  - origen: "Fecha"
+    destino: "Fecha"
+    tipo: fecha
+    formato: "DD-MM-YYYY"
+
+  # 'razon_social' en vez de 'titulo': un nombre de empresa conserva sus
+  # artículos en mayúscula ("Comercial El Arrayán SpA") y su forma societaria.
+  - origen: "Cliente"
+    destino: "Cliente"
+    tipo: texto
+    limpiar: [espacios, razon_social, unificar_variantes]
+
+  - origen: "Vendedor"
+    destino: "Vendedor"
+    tipo: texto
+    limpiar: [espacios, titulo, unificar_variantes]
+
+  - origen: "Categoría"
+    destino: "Categoría"
+    tipo: texto
+    limpiar: [espacios, titulo, unificar_variantes]
+
+  # 'sinonimos': dos nombres distintos para la misma región. 'unificar_variantes'
+  # no puede adivinarlo (no son la misma cadena escrita distinto), así que el
+  # cliente lo declara aquí. La comparación ignora mayúsculas y acentos.
+  - origen: "Región"
+    destino: "Región"
+    tipo: texto
+    limpiar: [espacios, titulo, unificar_variantes]
+    sinonimos:
+      "Región Metropolitana": "Metropolitana"
+      "RM": "Metropolitana"
+      "Santiago": "Metropolitana"
+
+  - origen: "Cantidad"
+    destino: "Cantidad"
+    tipo: entero
+    formato: "#,##0"
+
+  - origen: "Precio Unitario"
+    destino: "Precio Unitario"
+    tipo: numero
+    formato: "$#,##0"
+
+  - origen: "Total Neto"
+    destino: "Total Neto"
+    tipo: numero
+    formato: "$#,##0"
+
+  - origen: "Estado"
+    destino: "Estado"
+    tipo: texto
+    limpiar: [espacios, titulo, unificar_variantes]
+
+# ---------------------------------------------------------------------
+# LIMPIEZA ESTRUCTURAL
+# ---------------------------------------------------------------------
+eliminar_filas_vacias: true
+eliminar_duplicados: true
+
+# Descarta las filas TOTAL / SUBTOTAL / TOTAL MES del final de cada
+# bloque y los registros a medio cargar.
+columnas_obligatorias:
+  - "Fecha"
+  - "Cliente"
+  - "Total Neto"
+
+filtros:
+  - columna: "Estado"
+    operador: "distinto"
+    valor: "Anulado"
+
+columnas_calculadas:
+  - nombre: "IVA"
+    expresion: "`Total Neto` * 0.19"
+    formato: "$#,##0"
+  - nombre: "Total con IVA"
+    expresion: "`Total Neto` * 1.19"
+    formato: "$#,##0"
+
+kpis:
+  - nombre: "Venta neta total"
+    tipo: suma
+    columna: "Total Neto"
+    formato: "$#,##0"
+
+  - nombre: "Total con IVA"
+    tipo: suma
+    columna: "Total con IVA"
+    formato: "$#,##0"
+
+  - nombre: "Documentos emitidos"
+    tipo: conteo
+    formato: "#,##0"
+
+  - nombre: "Ticket promedio"
+    tipo: promedio
+    columna: "Total Neto"
+    formato: "$#,##0"
+
+  - nombre: "Clientes distintos"
+    tipo: conteo_unico
+    columna: "Cliente"
+    formato: "#,##0"
+
+  - nombre: "Venta más alta"
+    tipo: maximo
+    columna: "Total Neto"
+    formato: "$#,##0"
+
+agrupaciones:
+  - nombre: "Ventas por Vendedor"
+    por: "Vendedor"
+    orden_desc: "Venta neta"
+    metricas:
+      - {columna: "Total Neto", tipo: suma, nombre: "Venta neta"}
+      - {columna: "Documento", tipo: conteo, nombre: "Documentos"}
+
+  - nombre: "Ventas por Categoría"
+    por: "Categoría"
+    orden_desc: "Venta neta"
+    metricas:
+      - {columna: "Total Neto", tipo: suma, nombre: "Venta neta"}
+      - {columna: "Cantidad", tipo: suma, nombre: "Unidades"}
+
+  - nombre: "Ventas por Región"
+    por: "Región"
+    orden_desc: "Venta neta"
+    metricas:
+      - {columna: "Total Neto", tipo: suma, nombre: "Venta neta"}
+      - {columna: "Cliente", tipo: conteo_unico, nombre: "Clientes"}
+
+  - nombre: "Top 10 Clientes"
+    por: "Cliente"
+    orden_desc: "Venta neta"
+    top: 10
+    metricas:
+      - {columna: "Total Neto", tipo: suma, nombre: "Venta neta"}
+      - {columna: "Documento", tipo: conteo, nombre: "Documentos"}
+
+orden:
+  columna: "Fecha"
+  descendente: false
+
+salida:
+  excel: true
+  pdf: true
+
+marca:
+  color_primario: "1F3864"
+  color_secundario: "2E75B6"
+  pie_pagina: "NEXUS · Prueba real sobre archivo de cliente"

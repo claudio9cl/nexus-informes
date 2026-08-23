@@ -1,0 +1,193 @@
+# =====================================================================
+# CONFIGURACIÓN DE INFORME — Informe Mensual de Ventas
+#
+# Este archivo es lo ÚNICO que cambia entre un cliente y otro.
+# El motor no se toca nunca.
+#
+# Para un cliente nuevo: copiar este archivo, cambiar los nombres de
+# columna a los que usa su export, y ejecutar. Nada más.
+# =====================================================================
+
+cliente: "Comercial Demo Ltda."
+titulo: "Informe Mensual de Ventas"
+subtitulo: "Agosto 2026 · Comercial Demo Ltda."
+moneda: "CLP"
+
+entrada:
+  archivo: "demo/ventas_agosto_2026.csv"
+  separador: ","
+  encoding: "utf-8-sig"
+
+# ---------------------------------------------------------------------
+# COLUMNAS
+#   origen  = nombre EXACTO en el archivo del cliente (tolera espacios y mayúsculas)
+#   destino = nombre limpio que aparecerá en el informe
+#   limpiar = reglas a aplicar, en orden
+#             espacios | titulo | mayusculas | minusculas
+#             sin_acentos | unificar_variantes
+# ---------------------------------------------------------------------
+columnas:
+  - origen: "N Documento"
+    destino: "Documento"
+    tipo: texto
+    limpiar: [espacios, mayusculas]
+
+  - origen: "fecha"
+    destino: "Fecha"
+    tipo: fecha
+    formato: "DD-MM-YYYY"
+
+  - origen: "Cliente"
+    destino: "Cliente"
+    tipo: texto
+    limpiar: [espacios, titulo, unificar_variantes]
+
+  - origen: "vendedor"
+    destino: "Vendedor"
+    tipo: texto
+    limpiar: [espacios, titulo, unificar_variantes]
+
+  - origen: "Categoria"
+    destino: "Categoría"
+    tipo: texto
+    limpiar: [espacios, titulo, unificar_variantes]
+
+  - origen: "REGION"
+    destino: "Región"
+    tipo: texto
+    limpiar: [espacios, titulo, unificar_variantes]
+
+  - origen: "Cantidad"
+    destino: "Cantidad"
+    tipo: entero
+    formato: "#,##0"
+
+  - origen: "Precio Unitario"
+    destino: "Precio Unitario"
+    tipo: numero
+    formato: "$#,##0"
+
+  - origen: "Total Neto"
+    destino: "Total Neto"
+    tipo: numero
+    formato: "$#,##0"
+
+  - origen: "Estado"
+    destino: "Estado"
+    tipo: texto
+    limpiar: [espacios, titulo, unificar_variantes]
+
+# ---------------------------------------------------------------------
+# LIMPIEZA ESTRUCTURAL
+# ---------------------------------------------------------------------
+eliminar_filas_vacias: true
+eliminar_duplicados: true
+
+# Filas sin valor en TODAS estas columnas se descartan.
+# Es lo que elimina las filas "TOTAL" del final del export y los
+# registros a medio cargar, que son el error más frecuente y el que
+# más ensucia cualquier informe hecho a mano.
+columnas_obligatorias:
+  - "Fecha"
+  - "Cliente"
+  - "Total Neto"
+
+# ---------------------------------------------------------------------
+# FILTROS
+#   operadores: igual | distinto | en | no_en | mayor | menor
+# ---------------------------------------------------------------------
+filtros:
+  - columna: "Estado"
+    operador: "distinto"
+    valor: "Anulado"
+
+# ---------------------------------------------------------------------
+# COLUMNAS CALCULADAS
+# ---------------------------------------------------------------------
+columnas_calculadas:
+  - nombre: "IVA"
+    expresion: "`Total Neto` * 0.19"
+    formato: "$#,##0"
+  - nombre: "Total con IVA"
+    expresion: "`Total Neto` * 1.19"
+    formato: "$#,##0"
+
+# ---------------------------------------------------------------------
+# INDICADORES DE LA PORTADA
+#   tipos: suma | promedio | conteo | conteo_unico | maximo | minimo
+# ---------------------------------------------------------------------
+kpis:
+  - nombre: "Venta neta total"
+    tipo: suma
+    columna: "Total Neto"
+    formato: "$#,##0"
+
+  - nombre: "Total con IVA"
+    tipo: suma
+    columna: "Total con IVA"
+    formato: "$#,##0"
+
+  - nombre: "Documentos emitidos"
+    tipo: conteo
+    formato: "#,##0"
+
+  - nombre: "Ticket promedio"
+    tipo: promedio
+    columna: "Total Neto"
+    formato: "$#,##0"
+
+  - nombre: "Clientes distintos"
+    tipo: conteo_unico
+    columna: "Cliente"
+    formato: "#,##0"
+
+  - nombre: "Venta más alta"
+    tipo: maximo
+    columna: "Total Neto"
+    formato: "$#,##0"
+
+# ---------------------------------------------------------------------
+# RESÚMENES
+# ---------------------------------------------------------------------
+agrupaciones:
+  - nombre: "Ventas por Vendedor"
+    por: "Vendedor"
+    orden_desc: "Venta neta"
+    metricas:
+      - {columna: "Total Neto", tipo: suma, nombre: "Venta neta"}
+      - {columna: "Documento", tipo: conteo, nombre: "Documentos"}
+
+  - nombre: "Ventas por Categoría"
+    por: "Categoría"
+    orden_desc: "Venta neta"
+    metricas:
+      - {columna: "Total Neto", tipo: suma, nombre: "Venta neta"}
+      - {columna: "Cantidad", tipo: suma, nombre: "Unidades"}
+
+  - nombre: "Ventas por Región"
+    por: "Región"
+    orden_desc: "Venta neta"
+    metricas:
+      - {columna: "Total Neto", tipo: suma, nombre: "Venta neta"}
+      - {columna: "Cliente", tipo: conteo_unico, nombre: "Clientes"}
+
+  - nombre: "Top 10 Clientes"
+    por: "Cliente"
+    orden_desc: "Venta neta"
+    top: 10
+    metricas:
+      - {columna: "Total Neto", tipo: suma, nombre: "Venta neta"}
+      - {columna: "Documento", tipo: conteo, nombre: "Documentos"}
+
+orden:
+  columna: "Fecha"
+  descendente: false
+
+salida:
+  excel: true
+  pdf: true
+
+marca:
+  color_primario: "1F3864"
+  color_secundario: "2E75B6"
+  pie_pagina: "Informe generado automáticamente · Datos de demostración"

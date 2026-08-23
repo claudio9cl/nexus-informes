@@ -1,0 +1,59 @@
+# =====================================================================
+# NEXUS — .gitignore
+# Regla: nada de lo necesario para EJECUTAR o RECONSTRUIR el motor se
+# ignora. Solo se excluye lo reproducible, lo temporal y lo secreto.
+#
+# SÍ se versiona: engine/, configs/, demo/ (datos de entrada),
+# generar.py, qa_nexus.py, requirements.txt, EJECUTAR_DEMO.bat y la
+# documentación. Con eso solo se reconstruye NEXUS completo.
+# =====================================================================
+
+# --- Entorno virtual (se reconstruye con requirements.txt) -----------
+venv/
+.venv/
+env/
+
+# --- Caches y artefactos de Python -----------------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# --- Secretos y configuración de entorno -----------------------------
+# Nunca versionar credenciales. Si más adelante el MVP web usa claves,
+# van aquí y solo se versiona un .env.example sin valores reales.
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*secret*
+*credencial*
+*.credentials.json
+
+# --- Informes generados ----------------------------------------------
+# Son SALIDA del motor, no fuente. Se regeneran en segundos con:
+#   python generar.py configs/<config>.yml
+# El motor crea la carpeta solo (mkdir parents=True), así que no hace
+# falta versionarla para que la ejecución funcione.
+salida/
+
+# --- Datos reales de clientes ----------------------------------------
+# Los archivos que entrega un cliente no se versionan: son suyos y
+# pueden contener información comercial sensible.
+datos_clientes/
+entregas/
+
+# --- Temporales de Windows, Office y OneDrive ------------------------
+~$*
+*.tmp
+*.bak
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
